@@ -56,6 +56,16 @@ export function SiteFooter() {
               className="text-slate-200 underline decoration-white/20 underline-offset-4 transition hover:decoration-white/60"
             >
               123acqua.com
+            </a>{' '}
+            ·{' '}
+            <a
+              href="https://www.facebook.com/goccia.org"
+              target="_blank"
+              rel="noopener"
+              aria-label="GoccIA su Facebook"
+              className="text-slate-200 underline decoration-white/20 underline-offset-4 transition hover:decoration-white/60"
+            >
+              Facebook
             </a>
           </p>
           <nav aria-label="Navigazione legale">
