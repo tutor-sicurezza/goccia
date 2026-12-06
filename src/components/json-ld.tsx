@@ -65,6 +65,7 @@ export function organizationJsonLd(): object {
       'https://123acqua.com',
       'https://www.linkedin.com/company/labservice-analytica',
       'https://www.facebook.com/123acqua',
+      'https://www.facebook.com/goccia.org',
       'https://www.instagram.com/123acqua',
     ],
     description:
