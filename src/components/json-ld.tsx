@@ -63,10 +63,12 @@ export function organizationJsonLd(): object {
     sameAs: [
       'https://goccia.org',
       'https://123acqua.com',
-      'https://www.linkedin.com/company/labservice-analytica',
+      // Verificati il 2026-12-06, uno per uno, con un controllo negativo:
+      // Facebook e Instagram rispondono 200 anche per handle inesistenti.
+      'https://www.linkedin.com/company/labservice-srl',
       'https://www.facebook.com/123acqua',
       'https://www.facebook.com/goccia.org',
-      'https://www.instagram.com/123acqua',
+      'https://www.youtube.com/@123acqua',
     ],
     description:
       'Laboratorio qualificato di analisi delle acque potabili con metodi validati conformi a norme tecniche.',
