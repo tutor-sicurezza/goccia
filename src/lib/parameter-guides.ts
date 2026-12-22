@@ -35,7 +35,10 @@ const GUIDE_INDEX: Map<string, ParameterGuide> = new Map();
 
 function registerGuide(guide: ParameterGuide): void {
   PARAMETER_GUIDES.push(guide);
+  // Indicizza sia per id (es. "durezza_totale") sia per slug (es. "durezza-totale"):
+  // le pagine risolvono per slug, le relazioni per id.
   GUIDE_INDEX.set(guide.id, guide);
+  GUIDE_INDEX.set(guide.slug, guide);
 }
 
 export function getGuideById(id: string): ParameterGuide | undefined {
@@ -585,7 +588,7 @@ registerGuide({
       a: 'Dipende dalla marca. Alcune acque minerali, soprattutto quelle imbottigliate vicino a zone agricole o di pianura, possono contenere nitrati superiori a 10 mg/L pur restando sotto i limiti. Acque minerali alpine o sorgive profonde hanno spesso valori sotto 5 mg/L. L\'etichetta riporta il valore di nitrati per legge: chi vuole un\'acqua a basso contenuto può controllare direttamente in bottiglia.',
     },
   ],
-  relatedIds: ['nitriti', 'ammonio', 'pfas_totali', 'arsenico'],
+  relatedIds: ['nitriti', 'ammonio', 'pfas_somma', 'arsenico'],
   ctaContext: "Per analizzare i nitrati della tua acqua del rubinetto insieme agli altri composti azotati con un laboratorio qualificato e metodi validati:",
 });
 
@@ -1674,7 +1677,7 @@ registerGuide({
       a: "No, l'arsenico è completamente inodore, incolore e insapore anche a concentrazioni superiori al limite di legge. Non è possibile rilevarlo dai sensi. È uno dei contaminanti più insidiosi proprio per questa caratteristica: solo un'analisi chimica può confermare la sua presenza e la sua concentrazione. Per zone a rischio l'analisi periodica è l'unica forma di monitoraggio possibile.",
     },
   ],
-  relatedIds: ['piombo', 'cadmio', 'fluoruri', 'pfas_totali'],
+  relatedIds: ['piombo', 'cadmio', 'fluoruri', 'pfas_somma'],
   ctaContext: "Per misurare l'arsenico nella tua acqua del rubinetto, indispensabile se vivi in zone vulcaniche o ad alta sospetta geologica, con un laboratorio qualificato:",
 });
 
@@ -2516,16 +2519,16 @@ registerGuide({
 });
 
 // ============================================================================
-// 24. PFAS totali
+// 24. Somma di PFAS (20 sostanze) — limite 0,1 µg/L
 // ============================================================================
 registerGuide({
-  id: 'pfas_totali',
-  itName: 'PFAS totali',
+  id: 'pfas_somma',
+  itName: 'Somma di PFAS',
   slug: 'pfas-totali',
   category: 'salute',
-  shortTitle: "PFAS nell'acqua del rubinetto: contaminanti emergenti e nuovi limiti",
+  shortTitle: "Somma di PFAS nell'acqua del rubinetto: contaminanti emergenti e limiti di legge",
   metaDescription:
-    "PFAS nell'acqua potabile: nuovo limite D.Lgs. 18/2023 di 0,1 µg/L per la somma di 20. Contaminazione del Veneto, rischi sanitari e come rimuoverli.",
+    "Somma di PFAS nell'acqua potabile: limite D.Lgs. 18/2023 di 0,1 µg/L (20 sostanze). Distinzione dalla Somma di 4 PFAS (0,020 µg/L), contaminazione del Veneto, rischi e rimozione.",
   searchKeywords: [
     'pfas acqua',
     'pfas acqua rubinetto',
@@ -2537,7 +2540,7 @@ registerGuide({
     'pfas analisi',
   ],
   intro:
-    "I PFAS, sostanze per- e polifluoroalchiliche, sono i contaminanti emergenti più discussi degli ultimi anni. Composti chimici di sintesi quasi indistruttibili, sono stati usati per decenni in tessuti impermeabili, schiume antincendio, padelle antiaderenti, imballaggi. La contaminazione del Veneto da parte dell'industria Miteni ha portato il problema all'attenzione nazionale. Il D.Lgs. 18/2023 introduce per la prima volta un limite specifico: 0,1 µg/L per la somma dei 20 PFAS più rilevanti.",
+    "I PFAS, sostanze per- e polifluoroalchiliche, sono i contaminanti emergenti più discussi degli ultimi anni. Composti chimici di sintesi quasi indistruttibili, sono stati usati per decenni in tessuti impermeabili, schiume antincendio, padelle antiaderenti, imballaggi. La contaminazione del Veneto da parte dell'industria Miteni ha portato il problema all'attenzione nazionale. Il D.Lgs. 18/2023 fissa per la «Somma di PFAS» (20 sostanze specifiche) un limite di 0,1 µg/L. Attenzione: è un parametro distinto dalla «Somma di 4 PFAS» (PFOA, PFOS, PFNA, PFHxS), che ha un limite più restrittivo di 0,020 µg/L.",
   sections: [
     {
       heading: "Cosa sono i PFAS",
@@ -2558,7 +2561,7 @@ registerGuide({
     {
       heading: 'Limiti di legge e range ideali',
       paragraphs: [
-        "Il D.Lgs. 18/2023, in recepimento della direttiva UE 2020/2184, ha introdotto per la prima volta in Italia un limite specifico per i PFAS nell'acqua potabile: 0,1 µg/L per la somma di 20 PFAS specifici (definiti come 'PFAS totali' nella normativa). Esiste anche un limite generale per la 'somma di tutti i PFAS' (Total PFAS) pari a 0,5 µg/L.",
+        "Il D.Lgs. 18/2023, in recepimento della direttiva UE 2020/2184, distingue più parametri PFAS, da non confondere tra loro. La «Somma di PFAS» è la sommatoria di 20 sostanze specifiche e ha limite 0,1 µg/L. La «Somma di 4 PFAS» (PFOA, PFOS, PFNA, PFHxS), introdotta dall'aggiornamento del luglio 2025 (Gazzetta Ufficiale 4/7/2025 n. 153), ha un limite più restrittivo di 0,020 µg/L. Esiste inoltre un limite generale per i «PFAS Totali» (tutti i PFAS misurabili) pari a 0,5 µg/L: proprio perché i nomi si somigliano, GoccIA associa al punteggio solo le voci con una dicitura precisa, confrontando ciascuna con il proprio limite.",
         "Il valore ottimale è il più basso possibile, idealmente sotto 0,01 µg/L. L'OMS sta finalizzando i suoi valori guida e diversi paesi hanno adottato limiti più stringenti. Negli Stati Uniti l'EPA ha proposto limiti molto bassi per singoli PFOA e PFOS (4 ng/L = 0,004 µg/L), riflettendo evidenze crescenti di tossicità a dosi prima considerate sicure.",
         "In Veneto, dopo l'emergenza Miteni, la Regione ha adottato 'livelli di performance' molto stringenti per gli acquedotti pubblici: somma PFOA + PFOS + PFBS sotto 30 ng/L (0,03 µg/L). Sono di fatto tra i più severi al mondo per l'acqua potabile e impongono trattamenti specifici con carboni attivi sostituiti regolarmente.",
       ],
@@ -2629,9 +2632,78 @@ registerGuide({
       a: "Per concentrazioni sotto il limite di legge (0,1 µg/L per la somma dei 20 PFAS regolati) l'acqua è considerata conforme. Tuttavia l'obiettivo, soprattutto per categorie sensibili (donne in gravidanza, neonati, bambini), è minimizzare l'esposizione. Se in zona vivi una contaminazione documentata o vuoi azzerare il rischio, un sistema a osmosi inversa per acqua da bere è la soluzione più conservativa.",
     },
   ],
-  relatedIds: ['arsenico', 'piombo', 'nitrati', 'cromo'],
+  relatedIds: ['pfas_4', 'arsenico', 'piombo', 'nitrati'],
   ctaContext: "Per analizzare i PFAS nella tua acqua del rubinetto, fondamentale se vivi in Veneto o in altre zone industriali a rischio, con un laboratorio qualificato e metodi validati LC-MS/MS:",
 });
 
-// End of 24 parameter guides.
+// ============================================================================
+// 25. Somma di 4 PFAS (PFOA, PFOS, PFNA, PFHxS) — limite 0,020 µg/L
+// ============================================================================
+registerGuide({
+  id: 'pfas_4',
+  itName: 'Somma di 4 PFAS',
+  slug: 'somma-4-pfas',
+  category: 'salute',
+  shortTitle: "Somma di 4 PFAS (PFOA, PFOS, PFNA, PFHxS): il limite più restrittivo, 0,020 µg/L",
+  metaDescription:
+    "Somma di 4 PFAS nell'acqua potabile: limite 0,020 µg/L per PFOA, PFOS, PFNA e PFHxS (D.Lgs. 18/2023, agg. GU 4/7/2025 n. 153). Perché è un parametro distinto dalla Somma di PFAS.",
+  searchKeywords: [
+    'somma di 4 pfas',
+    'limite 4 pfas acqua',
+    'pfoa pfos pfna pfhxs',
+    '0,020 pfas acqua potabile',
+    'pfas 20 ng/l',
+    'somma 4 pfas d.lgs 18/2023',
+  ],
+  intro:
+    "La «Somma di 4 PFAS» è un parametro distinto dalla più ampia «Somma di PFAS». Comprende i quattro composti a maggiore evidenza tossicologica — PFOA, PFOS, PFNA e PFHxS — e ha un limite di legge più restrittivo: 0,020 µg/L (cioè 20 ng/L), un quinto del limite della somma dei 20 PFAS. È importante non confondere i due valori: un'acqua può rispettare la Somma di PFAS (0,1 µg/L) e sfiorare o superare la Somma di 4 PFAS.",
+  sections: [
+    {
+      heading: 'Quali sostanze comprende',
+      paragraphs: [
+        "La Somma di 4 PFAS è la somma delle concentrazioni di quattro specifici acidi perfluoroalchilici: PFOA (acido perfluorottanoico), PFOS (acido perfluorottansolfonico), PFNA (acido perfluorononanoico) e PFHxS (acido perfluoroesansolfonico). Sono fra i PFAS più studiati e persistenti, con le evidenze tossicologiche più solide, motivo per cui il legislatore li tratta con una soglia dedicata e più bassa.",
+        "La scelta di questi quattro composti è coerente con l'indirizzo dell'EFSA, che nel 2020 ha fissato una dose settimanale tollerabile basata proprio sulla somma di PFOA, PFOS, PFNA e PFHxS, ritenendoli i principali responsabili dell'esposizione alimentare e idrica della popolazione europea.",
+      ],
+    },
+    {
+      heading: 'Limite di legge e differenza con la Somma di PFAS',
+      paragraphs: [
+        "Il D.Lgs. 18/2023, con l'aggiornamento pubblicato in Gazzetta Ufficiale il 4 luglio 2025 (n. 153), fissa per la Somma di 4 PFAS un valore di parametro di 0,020 µg/L. È un limite cinque volte più severo rispetto alla Somma di PFAS (20 sostanze), che resta a 0,1 µg/L.",
+        "Per questo i due parametri vanno letti separatamente. GoccIA li tiene distinti: ogni voce del referto viene confrontata con il proprio limite, e una dicitura generica come «PFAS» o «PFAS totali» non viene associata ad alcun limite specifico, per evitare confronti con la soglia sbagliata.",
+        "Il valore ideale, come per tutti i PFAS, è il più basso possibile: l'obiettivo di salute pubblica è minimizzare l'esposizione, non semplicemente stare sotto il limite.",
+      ],
+    },
+    {
+      heading: 'Effetti sulla salute e come si riducono',
+      paragraphs: [
+        "PFOA e PFOS sono i PFAS con le evidenze sanitarie più robuste: l'IARC classifica il PFOA come cancerogeno certo (gruppo 1) e il PFOS come possibile cancerogeno. L'esposizione cronica a questi composti è associata ad aumento del colesterolo, effetti epatici e tiroidei, riduzione della risposta immunitaria nei bambini e complicazioni in gravidanza. PFNA e PFHxS condividono il profilo di persistenza e bioaccumulo.",
+        "Le tecnologie di rimozione sono le stesse valide per i PFAS in generale: osmosi inversa (90-99% di rimozione, inclusi i composti a catena più corta), carboni attivi granulari (efficaci ma da rigenerare) e scambio ionico con resine specifiche. Bollitura, addolcitori e clorazione non hanno effetto.",
+      ],
+      bullets: [
+        'PFOA, PFOS, PFNA, PFHxS: i quattro composti conteggiati',
+        'Limite di legge: 0,020 µg/L (20 ng/L)',
+        'Cinque volte più restrittivo della Somma di PFAS (0,1 µg/L)',
+        'Osmosi inversa e carboni attivi: le rimozioni efficaci',
+      ],
+    },
+  ],
+  faqs: [
+    {
+      q: 'Che differenza c\u2019è tra «Somma di PFAS» e «Somma di 4 PFAS»?',
+      a: "Sono due parametri di legge diversi. La «Somma di PFAS» somma 20 sostanze e ha limite 0,1 µg/L. La «Somma di 4 PFAS» somma solo PFOA, PFOS, PFNA e PFHxS e ha un limite più severo, 0,020 µg/L. Un'acqua conforme al primo può non esserlo al secondo: vanno sempre letti separatamente, confrontando ciascun valore con la propria soglia.",
+    },
+    {
+      q: 'Perché il limite della Somma di 4 PFAS è più basso?',
+      a: "Perché i quattro composti (PFOA, PFOS, PFNA, PFHxS) sono quelli con la tossicità meglio documentata e la maggiore persistenza nell'organismo. L'EFSA ha basato proprio su questi quattro la dose settimanale tollerabile, e il legislatore ha fissato per loro una soglia dedicata più restrittiva rispetto alla somma più ampia.",
+    },
+    {
+      q: 'Come faccio a rimuovere questi PFAS dall\u2019acqua di casa?',
+      a: "I metodi efficaci sono gli stessi validi per tutti i PFAS: un sistema sotto-lavello a osmosi inversa (rimozione 90-99%), eventualmente preceduto da un filtro a carbone attivo, è la soluzione domestica standard. Bollitura, caraffe generiche e addolcitori non funzionano. In zone di contaminazione documentata, un'analisi di laboratorio con metodo LC-MS/MS è il punto di partenza.",
+    },
+  ],
+  relatedIds: ['pfas_somma', 'arsenico', 'piombo', 'nitrati'],
+  ctaContext: "Per misurare PFOA, PFOS, PFNA e PFHxS nella tua acqua del rubinetto con un laboratorio qualificato e metodi validati LC-MS/MS, soprattutto se vivi in Veneto o vicino a siti industriali:",
+});
+
+// End of parameter guides.
 

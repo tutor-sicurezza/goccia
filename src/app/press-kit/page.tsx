@@ -147,7 +147,7 @@ export default function PressKitPage() {
       <section className="mb-12 glass rounded-2xl border border-violet-400/30 p-6">
         <h2 className="font-display text-xl font-semibold text-slate-100">Per chi sviluppa</h2>
         <p className="mt-2 text-sm text-slate-300">
-          Abbiamo una API REST pubblica con i metadati dei 24 parametri secondo D.Lgs. 18/2023. Documentazione su{' '}
+          Abbiamo una API REST pubblica con i metadati dei 25 parametri secondo D.Lgs. 18/2023. Documentazione su{' '}
           <Link href="/api-docs" className="font-semibold text-sky-300 underline-offset-2 hover:underline">
             /api-docs
           </Link>

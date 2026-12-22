@@ -8,8 +8,7 @@ import { pageTitle } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: pageTitle("Tutti i parametri dell'acqua del rubinetto: guide e limiti di legge"),
-  description:
-    "Schede informative dei 24 parametri analizzati nell'acqua potabile: cos'è ogni parametro, limiti del D.Lgs. 18/2023, rischi e soluzioni. Guida completa in italiano.",
+  description: `Schede informative dei ${PARAMETER_GUIDES.length} parametri analizzati nell'acqua potabile: cos'è ogni parametro, limiti del D.Lgs. 18/2023, rischi e soluzioni. Guida completa in italiano.`,
   alternates: { canonical: 'https://goccia.org/parametri' },
 };
 
@@ -44,7 +43,7 @@ export default function ParametriIndexPage() {
           Schede tecniche
         </p>
         <h1 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">
-          <span className="text-gradient">I 24 parametri dell'acqua</span>
+          <span className="text-gradient">I {PARAMETER_GUIDES.length} parametri dell'acqua</span>
         </h1>
         <p className="mt-4 max-w-3xl text-lg text-slate-300">
           Per ogni parametro analizzato nell'acqua potabile italiana trovi una

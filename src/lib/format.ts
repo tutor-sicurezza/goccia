@@ -138,8 +138,10 @@ export function prettyParameterName(id: string): string {
       return 'Coliformi totali';
     case 'enterococchi':
       return 'Enterococchi intestinali';
-    case 'pfas_totali':
-      return 'PFAS totali';
+    case 'pfas_somma':
+      return 'Somma di PFAS';
+    case 'pfas_4':
+      return 'Somma di 4 PFAS';
     default:
       return id;
   }

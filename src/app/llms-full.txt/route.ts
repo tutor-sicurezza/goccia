@@ -33,7 +33,7 @@ export function GET() {
 GoccIA è uno strumento web italiano gratuito e anonimo che assegna un punteggio 1-99 alla qualità dell'acqua del rubinetto a partire dai valori del referto, secondo i limiti del D.Lgs. 18/2023 (recepimento direttiva UE 2020/2184) e le linee guida WHO/EFSA. Il motore è deterministico e open source.`);
 
   // Parametri completi
-  parts.push(`\n\n# 24 parametri analizzati`);
+  parts.push(`\n\n# ${PARAMETER_CONFIGS.length} parametri analizzati`);
   for (const cfg of PARAMETER_CONFIGS) {
     const guide = PARAMETER_GUIDES.find((g) => g.id === cfg.id);
     if (!guide) continue;

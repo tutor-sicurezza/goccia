@@ -136,7 +136,7 @@ const drip1Inner =
   listItem("<strong style=\"color:" + HEADING + ";\">Durezza</strong> &mdash; nessun limite sanitario, ma sopra 30 &deg;F incide su elettrodomestici e gusto. " + link("Guida durezza", "https://goccia.org/parametri/durezza") + ".") +
   '</ol>' +
   paragraph("Per ognuno trovi nella guida: limite normativo, fonti possibili, come si abbatte e quando ha senso preoccuparsi davvero.") +
-  ctaButton("Vedi tutti i 24 parametri", "https://goccia.org/parametri") +
+  ctaButton("Vedi tutti i 25 parametri", "https://goccia.org/parametri") +
   paragraph("Nella prossima email: rubinetto o minerale? La risposta &egrave; meno ovvia di quello che si racconta in TV.");
 
 const drip1Text =
@@ -147,7 +147,7 @@ const drip1Text =
   "3. Nitrati - limite 50 mg/L. Pressione agricola. https://goccia.org/parametri/nitrati\n" +
   "4. Cloro residuo - 0,2 mg/L consigliato. Sapore. https://goccia.org/parametri/cloro-residuo\n" +
   "5. Durezza - sopra 30 gradi F incide su elettrodomestici. https://goccia.org/parametri/durezza\n\n" +
-  "Vedi tutti i 24 parametri: https://goccia.org/parametri\n\n" +
+  "Vedi tutti i 25 parametri: https://goccia.org/parametri\n\n" +
   "---\n" +
   "Strumento informativo: non sostituisce il rapporto di prova di laboratorio.\n" +
   "GoccIA e' un marchio commerciale di Labservice S.r.l. (P.IVA IT09433191005).\n" +
@@ -292,7 +292,7 @@ export const EMAIL_TEMPLATES: EmailTemplate[] = [
     }),
     textBody: drip1Text,
     delayDays: 4,
-    ctaLabel: "Vedi tutti i 24 parametri",
+    ctaLabel: "Vedi tutti i 25 parametri",
     ctaUrl: "https://goccia.org/parametri",
   },
   {

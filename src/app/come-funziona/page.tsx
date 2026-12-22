@@ -138,7 +138,7 @@ export default function ComeFunzionaPage() {
 
       <section className="mb-10">
         <h2 className="font-display text-2xl font-semibold">
-          I 24 parametri valutati
+          I {PARAMETER_CONFIGS.length} parametri valutati
         </h2>
         <p className="mt-2 max-w-3xl text-slate-300">
           Tabella completa con limite di legge, range ideale e subscore su cui

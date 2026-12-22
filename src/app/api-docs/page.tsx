@@ -6,7 +6,7 @@ import { pageTitle } from '@/lib/seo';
 export const metadata: Metadata = {
   title: pageTitle('API GoccIA — open data sui parametri dell\'acqua del rubinetto'),
   description:
-    "Documentazione API REST pubblica e gratuita per i 24 parametri dell'acqua potabile italiana (D.Lgs. 18/2023). Licenza CC-BY 4.0, niente chiave richiesta.",
+    "Documentazione API REST pubblica e gratuita per i 25 parametri dell'acqua potabile italiana (D.Lgs. 18/2023). Licenza CC-BY 4.0, niente chiave richiesta.",
   alternates: { canonical: 'https://goccia.org/api-docs' },
 };
 
@@ -35,7 +35,7 @@ export default function ApiDocsPage() {
           <span className="text-gradient">API GoccIA</span>
         </h1>
         <p className="mt-4 text-lg text-slate-300">
-          Endpoint REST pubblici per i 24 parametri dell'acqua potabile italiana
+          Endpoint REST pubblici per i 25 parametri dell'acqua potabile italiana
           analizzati dal motore GoccIA. Dati conformi al D.Lgs. 18/2023 e alle
           linee guida WHO/EFSA. Niente chiave API, niente registrazione,
           licenza <strong>CC-BY 4.0</strong>.
@@ -58,7 +58,7 @@ export default function ApiDocsPage() {
           GET /api/v1/parameters
         </h2>
         <p className="mt-2 text-sm text-slate-300">
-          Restituisce l'elenco completo dei 24 parametri con limiti di legge,
+          Restituisce l'elenco completo dei 25 parametri con limiti di legge,
           range ideali, pesi del subscore e link alla scheda divulgativa.
         </p>
         <p className="mt-3 text-xs uppercase tracking-wide text-slate-400">Esempio cURL</p>
@@ -96,7 +96,7 @@ export default function ApiDocsPage() {
           Restituisce i dettagli di un singolo parametro per id (es.{' '}
           <code className="text-emerald-300">piombo</code>,{' '}
           <code className="text-emerald-300">e_coli</code>,{' '}
-          <code className="text-emerald-300">pfas_totali</code>).
+          <code className="text-emerald-300">pfas_somma</code>).
         </p>
         <p className="mt-3 text-xs uppercase tracking-wide text-slate-400">Esempio cURL</p>
         <Code>{`curl -s https://goccia.org/api/v1/parameters/piombo`}</Code>
