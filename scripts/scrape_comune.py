@@ -149,7 +149,10 @@ PARAM_ALIASES: dict[str, list[str]] = {
     'e_coli': ['escherichia coli', 'e.coli', 'e coli', 'ecoli'],
     'coliformi_totali': ['coliformi totali', 'coliformi', 'batteri coliformi'],
     'enterococchi': ['enterococchi intestinali', 'enterococchi', 'enterococco'],
-    'pfas_totali': ['pfas totali', 'somma pfas', 'pfas sigma 20', 'pfas'],
+    # PFAS: alias PRECISI. Una voce PFAS generica ("pfas", "pfas totali") resta non
+    # riconosciuta e non entra nel punteggio (due parametri distinti, soglie diverse).
+    'pfas_somma': ['somma di pfas', 'somma pfas', 'sommatoria pfas', 'pfas sigma 20'],
+    'pfas_4': ['somma di 4 pfas', 'somma 4 pfas', 'somma di quattro pfas', '4 pfas'],
 }
 
 # Unita di default per id (mirror di parameters.ts).
@@ -160,7 +163,7 @@ DEFAULT_UNIT: dict[str, str] = {
     'ferro': 'µg/L', 'manganese': 'µg/L', 'piombo': 'µg/L', 'arsenico': 'µg/L',
     'rame': 'mg/L', 'cadmio': 'µg/L', 'nichel': 'µg/L', 'cromo': 'µg/L',
     'torbidita': 'NTU', 'e_coli': 'UFC/100mL', 'coliformi_totali': 'UFC/100mL',
-    'enterococchi': 'UFC/100mL', 'pfas_totali': 'µg/L',
+    'enterococchi': 'UFC/100mL', 'pfas_somma': 'µg/L', 'pfas_4': 'µg/L',
 }
 
 MICROBIO = {'e_coli', 'coliformi_totali', 'enterococchi'}

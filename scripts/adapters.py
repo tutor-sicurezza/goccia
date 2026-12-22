@@ -671,7 +671,7 @@ CAP_MAP = {
     'sodio na': 'sodio', 'ferro fe': 'ferro', 'manganese mn': 'manganese',
     'cromo totale cr': 'cromo', 'arsenico as': 'arsenico', 'cadmio cd': 'cadmio',
     'nichel ni': 'nichel', 'piombo pb': 'piombo', 'rame cu': 'rame', 'ammonio nh4': 'ammonio',
-    'cloro residuo clorores': 'cloro_residuo', 'somma di pfas': 'pfas_totali',
+    'cloro residuo clorores': 'cloro_residuo', 'somma di pfas': 'pfas_somma',
     'torbidita': 'torbidita',
 }
 

@@ -650,7 +650,7 @@ export const TOPIC_GUIDES: TopicGuide[] = [
         a: "Con un'analisi prima dell'installazione e una seconda dopo qualche settimana di esercizio, sullo stesso punto di prelievo. Confrontando i due rapporti vedi se il sistema riduce davvero i parametri target. È una verifica da ripetere almeno una volta all'anno.",
       },
     ],
-    relatedParameters: ['cloro_residuo', 'piombo', 'nitrati', 'pfas_totali'],
+    relatedParameters: ['cloro_residuo', 'piombo', 'nitrati', 'pfas_somma'],
     relatedTopics: ['caraffa-filtrante-serve', 'addolcitore-conviene', 'acqua-neonati'],
   },
   {

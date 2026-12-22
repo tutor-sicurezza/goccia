@@ -24,7 +24,11 @@ export const PARAMETER_CONFIGS: ParameterConfig[] = [
   { id: 'e_coli', aliases: ['e.coli', 'e coli', 'escherichia coli', 'ecoli'], unit: 'UFC/100mL', legal: { max: 0 }, ideal: { max: 0 }, weights: { health: 1.0, aesthetic: 0, pipe: 0 }, microbiological: true },
   { id: 'coliformi_totali', aliases: ['coliformi totali', 'coliformi'], unit: 'UFC/100mL', legal: { max: 0 }, ideal: { max: 0 }, weights: { health: 0.7, aesthetic: 0.3, pipe: 0 }, microbiological: true },
   { id: 'enterococchi', aliases: ['enterococchi', 'enterococchi intestinali'], unit: 'UFC/100mL', legal: { max: 0 }, ideal: { max: 0 }, weights: { health: 1.0, aesthetic: 0, pipe: 0 }, microbiological: true },
-  { id: 'pfas_totali', aliases: ['pfas totali', 'pfas', 'somma pfas', 'pfas sigma 20'], unit: 'µg/L', legal: { max: 0.1 }, ideal: { max: 0.01 }, weights: { health: 1.0, aesthetic: 0, pipe: 0 } },
+  // PFAS — due parametri DISTINTI del D.Lgs. 18/2023 (agg. GU 4/7/2025 n.153), con soglie diverse.
+  // Gli alias sono volutamente PRECISI: una voce PFAS generica ("PFAS", "PFAS totali") NON viene
+  // associata ad alcun parametro e quindi non entra nel punteggio (evita confronti col limite sbagliato).
+  { id: 'pfas_somma', aliases: ['somma di pfas', 'somma pfas', 'sommatoria pfas', 'pfas sigma 20', 'pfas σ20', 'σ20 pfas'], unit: 'µg/L', legal: { max: 0.1 }, ideal: { max: 0.01 }, weights: { health: 1.0, aesthetic: 0, pipe: 0 } },
+  { id: 'pfas_4', aliases: ['somma di 4 pfas', 'somma 4 pfas', 'somma di quattro pfas', '4 pfas', 'pfas 4'], unit: 'µg/L', legal: { max: 0.02 }, ideal: { max: 0.002 }, weights: { health: 1.0, aesthetic: 0, pipe: 0 } },
 ];
 
 function normalize(input: string): string {

@@ -26,7 +26,8 @@ export const PARAMETER_GROUPS: ParameterGroup[] = [
       'nichel',
       'cromo',
       'fluoruri',
-      'pfas_totali',
+      'pfas_somma',
+      'pfas_4',
       'sodio',
       'ammonio',
       'rame',
@@ -77,8 +78,10 @@ export const RISK_NOTES: Record<string, string> = {
     'I coliformi totali indicano una possibile criticità microbiologica della rete o del punto di prelievo.',
   enterococchi:
     'Gli enterococchi intestinali sono indicatori di contaminazione fecale: per legge devono essere assenti.',
-  pfas_totali:
-    'I PFAS sono composti persistenti di origine industriale. Esposizione prolungata oltre i limiti è sconsigliata.',
+  pfas_somma:
+    'La «Somma di PFAS» (20 sostanze) ha limite di legge 0,1 µg/L. I PFAS sono composti persistenti di origine industriale: esposizione prolungata oltre i limiti è sconsigliata.',
+  pfas_4:
+    'La «Somma di 4 PFAS» (PFOA, PFOS, PFNA, PFHxS) ha un limite più restrittivo, 0,020 µg/L. Sono i PFAS a maggiore evidenza tossicologica.',
   cloro_residuo:
     'Un cloro residuo elevato non è pericoloso ma altera sapore e odore. Può aumentare la formazione di sottoprodotti di disinfezione.',
   ferro:

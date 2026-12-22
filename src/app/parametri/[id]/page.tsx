@@ -66,7 +66,7 @@ export default async function ParameterGuidePage({ params }: PageProps) {
 
   const url = `https://goccia.org/parametri/${guide.slug}`;
   const ctaVariantSpecial: LeadCTAVariant | null =
-    guide.id === 'pfas_totali' ? 'pfas' : null;
+    guide.id === 'pfas_somma' || guide.id === 'pfas_4' ? 'pfas' : null;
   const ctaVariant: LeadCTAVariant =
     ctaVariantSpecial ?? CTA_VARIANT_BY_CATEGORY[guide.category] ?? 'completa';
 
